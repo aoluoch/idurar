@@ -1,132 +1,49 @@
-## Getting started
+## Getting started (Appwrite Cloud)
+
+This is a single-folder app. The UI lives in `src/`. Appwrite Cloud is the backend.
 
 #### Step 1: Clone the repository
 
 ```bash
 git clone https://github.com/idurar/idurar-erp-crm.git
-```
-
-```bash
 cd idurar-erp-crm
 ```
 
-#### Step 2: Create Your MongoDB Account and Database Cluster
+#### Step 2: Create an Appwrite Cloud project
 
-- Create your own MongoDB account by visiting the MongoDB website and signing up for a new account.
+1. Sign in at [https://cloud.appwrite.io](https://cloud.appwrite.io) and create a project.
+2. Add a **Web** platform with hostname `localhost` (Vite runs on port 3000).
+3. Copy the **Project ID** and the regional API endpoint (`https://<REGION>.cloud.appwrite.io/v1`).
+4. Create an API key with these scopes: Databases, Storage, Users, Functions.
 
-- Create a new database or cluster by following the instructions provided in the MongoDB documentation. Remember to note down the "Connect to your application URI" for the database, as you will need it later. Also, make sure to change `<password>` with your own password
+Keep that API key in `appwrite/.env` only. Do not put it in the root `.env` or give it a `VITE_` prefix — Vite would expose it in the browser.
 
-- add your current IP address to the MongoDB database's IP whitelist to allow connections (this is needed whenever your ip changes)
-
-#### Step 3: Edit the Environment File
-
-- Check a file named .env in the /backend directory.
-
-  This file will store environment variables for the project to run.
-
-#### Step 4: Update MongoDB URI
-
-In the .env file, find the line that reads:
-
-`DATABASE="your-mongodb-uri"`
-
-Replace "your-mongodb-uri" with the actual URI of your MongoDB database.
-
-#### Step 5: Install Backend Dependencies
-
-In your terminal, navigate to the /backend directory
+#### Step 3: Configure credentials
 
 ```bash
-cd backend
+cp appwrite/.env.example appwrite/.env
+cp .env.example .env
 ```
 
-the urn the following command to install the backend dependencies:
+Edit `appwrite/.env` with endpoint, project ID, and API key. `npm run setup` will also write the public Vite values into `.env`.
+
+```
+APPWRITE_ENDPOINT=https://<REGION>.cloud.appwrite.io/v1
+APPWRITE_PROJECT_ID=your-project-id
+APPWRITE_API_KEY=your-api-key
+OWNER_EMAIL=admin@admin.com
+OWNER_PASSWORD=admin123
+OWNER_NAME=Admin
+```
+
+#### Step 4: Install, provision Appwrite, run the app
 
 ```bash
 npm install
-```
-
-This command will install all the required packages specified in the package.json file.
-
-#### Step 6: Run Setup Script
-
-While still in the /backend directory of the project, execute the following command to run the setup script:
-
-```bash
 npm run setup
-```
-
-This setup script may perform necessary database migrations or any other initialization tasks required for the project.
-
-#### Step 7: Run the Backend Server
-
-In the same terminal, run the following command to start the backend server:
-
-```bash
 npm run dev
 ```
 
-This command will start the backend server, and it will listen for incoming requests.
+Wait until the function deployment shows **active** in the Appwrite Console (Functions → ERP).
 
-#### Step 8: Install Frontend Dependencies
-
-Open a new terminal window , and run the following command to install the frontend dependencies:
-
-```bash
-cd frontend
-```
-
-```bash
-npm install
-```
-
-#### Step 9: Run the Frontend Server
-
-After installing the frontend dependencies, run the following command in the same terminal to start the frontend server:
-
-```bash
-npm run dev
-```
-
-This command will start the frontend server, and you'll be able to access the website on localhost:3000 in your web browser.
-
-:exclamation: :warning:` If you encounter an OpenSSL error while running the frontend server, follow these additional steps:`
-
-Reason behind error: This is caused by the node.js V17 compatible issues with OpenSSL, see [this](https://github.com/nodejs/node/issues/40547) and [this](https://github.com/webpack/webpack/issues/14532) issue on GitHub.
-
-
-Try one of these and error will be solved
-
-- > upgrade to Node.js v20.
-
-- > Enable legacy OpenSSL provider
-
-Here is how you can enable legacy OpenSSL provider
-
-- On Unix-like (Linux, macOS, Git bash, etc.)
-
-```bash
-export NODE_OPTIONS=--openssl-legacy-provider
-```
-
-- On Windows command prompt:
-
-```bash
-set NODE_OPTIONS=--openssl-legacy-provider
-```
-
-- On PowerShell:
-
-```bash
-$env:NODE_OPTIONS = "--openssl-legacy-provider"
-```
-
-Here is [reference](https://github.com/webpack/webpack/issues/14532#issuecomment-947012063) about enabling legacy OpenSSL provider
-
-After trying above solutions, run below command
-
-```bash
-npm run dev
-```
-
-> If you still facing issue, then follow [this stackoverflow thread](https://stackoverflow.com/questions/69692842/error-message-error0308010cdigital-envelope-routinesunsupported). It has so many different types of opinions. You definitely have solution after going through the thread.
+Open [http://localhost:3000](http://localhost:3000) and sign in with the owner email and password from `appwrite/.env`.

@@ -1,0 +1,22 @@
+{
+  "projectId": "6a91796c001db395660a",
+  "endpoint": "https://fra.cloud.appwrite.io/v1",
+  "functions": [
+    {
+      "$id": "erp",
+      "name": "ERP",
+      "runtime": "node-20.0",
+      "path": "functions/erp",
+      "entrypoint": "src/main.js",
+      "execute": ["users"],
+      "timeout": 60,
+      "commands": "npm install",
+      "scopes": [
+        "databases.read",
+        "databases.write",
+        "storage.read",
+        "storage.write"
+      ]
+    }
+  ]
+}

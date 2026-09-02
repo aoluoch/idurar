@@ -1,0 +1,17 @@
+# dependencies
+node_modules
+appwrite/functions/erp/node_modules
+
+# production
+dist
+
+# secrets — never commit API keys
+.env
+appwrite/.env
+
+# misc
+.DS_Store
+*.tar.gz
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

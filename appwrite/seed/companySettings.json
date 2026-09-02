@@ -1,0 +1,80 @@
+[
+  {
+    "settingCategory": "company_settings",
+    "settingKey": "company_name",
+    "settingValue": "Amos Tech Solutions",
+    "valueType": "string"
+  },
+  {
+    "settingCategory": "company_settings",
+    "settingKey": "company_logo",
+    "settingValue": "public/uploads/setting/company-logo.png",
+    "valueType": "image"
+  },
+  {
+    "settingCategory": "company_settings",
+    "settingKey": "company_icon",
+    "settingValue": "public/uploads/setting/company-logo.png",
+    "valueType": "image"
+  },
+  {
+    "settingCategory": "company_settings",
+    "settingKey": "company_address",
+    "settingValue": "Remote-first technology services",
+    "valueType": "string"
+  },
+  {
+    "settingCategory": "company_settings",
+    "settingKey": "company_state",
+    "settingValue": "Nairobi",
+    "valueType": "string"
+  },
+  {
+    "settingCategory": "company_settings",
+    "settingKey": "company_country",
+    "settingValue": "Kenya",
+    "valueType": "string"
+  },
+  {
+    "settingCategory": "company_settings",
+    "settingKey": "company_email",
+    "settingValue": "hello@amostechsolutions.com",
+    "valueType": "string"
+  },
+  {
+    "settingCategory": "company_settings",
+    "settingKey": "company_phone",
+    "settingValue": "+254 700 000 000",
+    "valueType": "string"
+  },
+  {
+    "settingCategory": "company_settings",
+    "settingKey": "company_website",
+    "settingValue": "www.amostechsolutions.com",
+    "valueType": "string"
+  },
+  {
+    "settingCategory": "company_settings",
+    "settingKey": "company_tax_number",
+    "settingValue": "",
+    "valueType": "string"
+  },
+  {
+    "settingCategory": "company_settings",
+    "settingKey": "company_vat_number",
+    "settingValue": "",
+    "valueType": "string"
+  },
+  {
+    "settingCategory": "company_settings",
+    "settingKey": "company_reg_number",
+    "settingValue": "",
+    "valueType": "string"
+  },
+  {
+    "settingCategory": "company_settings",
+    "settingKey": "company_bank_account",
+    "settingValue": "",
+    "valueType": "string"
+  }
+]
